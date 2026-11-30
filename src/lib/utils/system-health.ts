@@ -39,7 +39,7 @@ export interface HealthCheck {
 
 const LIMIT = 25;
 const day = (d: Date) =>
-  new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
 export async function runHealthChecks(): Promise<{
   checks: HealthCheck[];

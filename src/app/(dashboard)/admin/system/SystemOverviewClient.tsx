@@ -56,7 +56,7 @@ interface ActivityRow {
 }
 
 const time = (d: string) =>
-  new Date(d).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+  new Date(d).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
 
 export function SystemOverviewClient() {
   const { data, loading, error } = useLiveQuery(

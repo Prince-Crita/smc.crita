@@ -1,19 +1,46 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { format, formatDistanceToNow } from "date-fns";
+import { formatDistanceToNow } from "date-fns";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatDate(date: string | Date | null | undefined): string {
-  if (!date) return "—";
-  return format(new Date(date), "dd MMM yyyy");
+/**
+ * Timestamps are stored as UTC instants and shown in IST, the business's
+ * timezone (see lib/utils/attendance.ts). Formatting in the timezone of
+ * whatever runs the code shifted them: server components and API text used
+ * the company server's clock zone (UTC, 5h30m behind), client components each
+ * phone's own timezone setting.
+ */
+export const APP_TIME_ZONE = "Asia/Kolkata";
+
+const istParts = new Intl.DateTimeFormat("en-US", {
+  timeZone: APP_TIME_ZONE,
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h12",
+});
+
+function partsInIST(date: string | Date): Record<string, string> {
+  return Object.fromEntries(istParts.formatToParts(new Date(date)).map((p) => [p.type, p.value]));
 }
 
+/** "30 Oct 2026" in IST. */
+export function formatDate(date: string | Date | null | undefined): string {
+  if (!date) return "—";
+  const p = partsInIST(date);
+  return `${p.day} ${p.month} ${p.year}`;
+}
+
+/** "30 Oct 2026, 11:41 PM" in IST. */
 export function formatDateTime(date: string | Date | null | undefined): string {
   if (!date) return "—";
-  return format(new Date(date), "dd MMM yyyy, hh:mm a");
+  const p = partsInIST(date);
+  return `${p.day} ${p.month} ${p.year}, ${p.hour}:${p.minute} ${p.dayPeriod.toUpperCase()}`;
 }
 
 export function formatTimeAgo(date: string | Date | null | undefined): string {
