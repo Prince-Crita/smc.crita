@@ -8,6 +8,7 @@ import AdminBottomNav from "@/components/layout/AdminBottomNav";
 import { Toaster } from "react-hot-toast";
 import Image from "next/image";
 import { assetPath } from "@/lib/utils/asset-path";
+import { LegalLinks } from "@/components/legal/LegalLinks";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
@@ -78,6 +79,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
         {/* ── Main content ── */}
         <main className="flex-1 p-4 lg:p-6 pb-20 lg:pb-6 overflow-auto animate-in">
           {children}
+          {/* Privacy Policy, Terms and the account-deletion request, reachable
+              from inside the app as Google Play requires. */}
+          <LegalLinks className="mt-8" />
         </main>
       </div>
 
