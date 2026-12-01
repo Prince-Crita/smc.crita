@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import Image from "next/image";
 import { assetPath } from "@/lib/utils/asset-path";
+import { LegalLinks } from "@/components/legal/LegalLinks";
 import { Eye, EyeOff, Lock, User, X, Plus } from "lucide-react";
 import { loginSchema, LoginInput } from "@/lib/validations/auth";
 import {
@@ -409,6 +410,7 @@ export default function LoginForm() {
           <p className="text-center text-xs text-[#8896a9] mt-6">
             &copy; 2026 SMC Audit Services. All rights reserved.
           </p>
+          <LegalLinks className="mt-2" />
         </div>
       </div>
     </div>

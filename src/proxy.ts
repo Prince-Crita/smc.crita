@@ -7,7 +7,13 @@ import { isAdminRole } from "@/lib/auth/roles";
 // the login screen's remembered-account cards, so by definition the caller is
 // signed out. They authorise themselves from the httpOnly `smc_remember`
 // cookie instead (see those routes).
-const PUBLIC_PATHS = ["/login", "/api/auth/login", "/api/auth/continue", "/api/auth/forget"];
+// /privacy-policy, /terms and /account-deletion are the public legal pages:
+// Google Play requires the privacy policy and deletion-request URLs to open
+// without signing in.
+const PUBLIC_PATHS = [
+  "/login", "/api/auth/login", "/api/auth/continue", "/api/auth/forget",
+  "/privacy-policy", "/terms", "/account-deletion",
+];
 
 // Development-only diagnostics. /api/dev/* answers 404 when NODE_ENV is
 // "production", so this can never be reached on a deployed server. It is
