@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL, PROCESSORS, PRODUCTION_HOST } from "@/lib/legal/company";
-import { LegalShell, Fact, H2, H3, P, UL, PhoneLink, WebsiteLink } from "@/components/legal/LegalShell";
+import { LegalShell, H2, H3, P, UL, EmailLink, PhoneLink, WebsiteLink } from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — SMC Task Management",
@@ -20,8 +20,7 @@ export default function PrivacyPolicyPage() {
       <P>
         {LEGAL.appName} is the internal field-visit, task, attendance and leave application of {LEGAL.serviceName} (
         {LEGAL.brandName}, &quot;SMC&quot;, &quot;we&quot;, &quot;us&quot;). Registered name:{" "}
-        <Fact value={LEGAL.registeredName} what="registered legal name" />. Registered address:{" "}
-        <Fact value={LEGAL.registeredAddress} what="registered office address" />. GSTIN:{" "}{LEGAL.gstin}.
+        {LEGAL.registeredName}. Registered address:{" "}{LEGAL.registeredAddress}. GSTIN:{" "}{LEGAL.gstin}.
       </P>
       <P>
         This policy applies to the {LEGAL.appName}{" "}Android app and to the same application opened in a web browser
@@ -201,7 +200,7 @@ export default function PrivacyPolicyPage() {
       <H2>6. Where the information is stored</H2>
       <P>
         The application and its PostgreSQL database run on SMC&apos;s company server at {PRODUCTION_HOST}, located
-        in <Fact value={LEGAL.serverLocation} what="country or region where the company server is located" />. Visit
+        in {LEGAL.serverLocation}. Visit
         photographs are stored in a private Amazon S3 storage bucket in India (Hyderabad region). Visit summary emails
         are delivered through Resend, which may process them outside India.
       </P>
@@ -213,7 +212,8 @@ export default function PrivacyPolicyPage() {
           are kept while SMC needs them for its business and to meet legal and contractual obligations.
         </li>
         <li>
-          After an employee leaves SMC: <Fact value={LEGAL.retentionAfterExit} what="retention period after an employee leaves" />.
+          When someone leaves SMC, an administrator deactivates their account so it can no longer be used. Their work
+          records are kept as SMC&apos;s business records for as long as SMC needs them.
         </li>
         <li>Session cookies expire after 8 hours (30 days with &quot;Remember me&quot;) or when you sign out.</li>
         <li>Remembered accounts stay on the device until you remove them from the sign-in screen or clear the app&apos;s data.</li>
@@ -248,7 +248,7 @@ export default function PrivacyPolicyPage() {
         <li>address a complaint about how your data is handled.</li>
       </UL>
       <P>
-        Send requests to <Fact value={LEGAL.privacyEmail} what="privacy contact email" /> or ask your SMC administrator.
+        Send requests to <EmailLink /> or ask your SMC administrator.
         We will verify your identity before acting on a request.
       </P>
 
@@ -264,11 +264,11 @@ export default function PrivacyPolicyPage() {
         above. Significant changes will also be communicated to users through SMC.
       </P>
 
-      <H2>12. Contact and Grievance Officer</H2>
+      <H2>12. Contact and grievances</H2>
+      <P>For questions, requests or complaints about your personal data, contact {LEGAL.registeredName}:</P>
       <UL>
-        <li>Privacy contact: <Fact value={LEGAL.privacyEmail} what="privacy contact email" /></li>
-        <li>Grievance Officer: <Fact value={LEGAL.grievanceOfficer} what="Grievance Officer name and designation" /></li>
-        <li>Postal address: <Fact value={LEGAL.registeredAddress} what="registered office address" /></li>
+        <li>Email: <EmailLink /></li>
+        <li>Postal address: {LEGAL.registeredAddress}</li>
         <li>Phone: <PhoneLink /></li>
         <li>Website: <WebsiteLink /></li>
       </UL>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL } from "@/lib/legal/company";
-import { LegalShell, Fact, H2, P, UL, PhoneLink } from "@/components/legal/LegalShell";
+import { LegalShell, H2, P, UL, EmailLink, PhoneLink } from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
   title: "Account Deletion — SMC Task Management",
@@ -18,11 +18,8 @@ export default function AccountDeletionPage() {
   return (
     <LegalShell title="Account Deletion" current="/account-deletion">
       <P>
-        This page explains how to request deletion of your account in the <strong>{LEGAL.appName}</strong> app by{" "}
-        <strong>
-          <Fact value={LEGAL.playDeveloperName} what="developer name as shown on Google Play" />
-        </strong>{" "}
-        ({LEGAL.serviceName}), and what happens to your data.
+        This page explains how to request deletion of your account in the <strong>{LEGAL.appName}</strong> app of{" "}
+        <strong>{LEGAL.registeredName}</strong>{" "}({LEGAL.serviceName}), and what happens to your data.
       </P>
 
       <H2>How to request deletion</H2>
@@ -32,7 +29,7 @@ export default function AccountDeletionPage() {
           bottom of any screen (also shown on the sign-in screen). It brings you to this page.
         </li>
         <li>
-          <strong>By email:</strong> write to <Fact value={LEGAL.privacyEmail} what="privacy contact email" />{" "}from the
+          <strong>By email:</strong> write to <EmailLink />{" "}from the
           email address registered with your account, with the subject &quot;Account deletion request&quot;. Include your
           name and the email address or mobile number you sign in with. Never send your password.
         </li>
@@ -44,8 +41,8 @@ export default function AccountDeletionPage() {
         </li>
       </UL>
       <P>
-        We verify that the request comes from the account holder before acting on it, and complete verified requests{" "}
-        <Fact value={LEGAL.deletionTimeframe} what="time limit for completing a request" />.
+        We verify that the request comes from the account holder before acting on it, then process it as described
+        below.
       </P>
 
       <H2>What happens to your account and data</H2>
@@ -61,8 +58,7 @@ export default function AccountDeletionPage() {
         <li>
           <strong>If the account is linked to work records, or is an administrator account,</strong>{" "}the work records
           are SMC&apos;s business records and are kept (see below). The account stays deactivated and cannot be used, and
-          your name remains on those historical records. Retention period:{" "}
-          <Fact value={LEGAL.retentionAfterExit} what="retention period after an employee leaves" />.
+          your name remains on those historical records for as long as SMC needs them.
         </li>
       </UL>
 

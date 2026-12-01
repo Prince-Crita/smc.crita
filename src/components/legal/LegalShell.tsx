@@ -8,18 +8,12 @@ import { LEGAL, LEGAL_PAGES } from "@/lib/legal/company";
 // paths are listed in proxy.ts PUBLIC_PATHS). Uses the login page's palette
 // and card so the pages look like the rest of the app.
 
-/** A value the company has not provided yet — shown as an explicit notice, never as real data. */
-export function Pending({ what }: { what: string }) {
+export function EmailLink() {
   return (
-    <span className="inline rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-amber-800 text-[0.85em] font-medium">
-      [To be provided by {LEGAL.serviceName}: {what}]
-    </span>
+    <a href={`mailto:${LEGAL.contactEmail}`} className="text-[#25488e] font-semibold hover:underline">
+      {LEGAL.contactEmail}
+    </a>
   );
-}
-
-/** The value if the company has provided it, otherwise a Pending notice. */
-export function Fact({ value, what }: { value: string | null; what: string }) {
-  return value ? <>{value}</> : <Pending what={what} />;
 }
 
 export function PhoneLink() {
@@ -102,9 +96,7 @@ export function LegalShell({
           <p className="text-xs text-[#8896a9] mt-1.5">
             {LEGAL.appName} · {LEGAL.serviceName} ({LEGAL.brandName})
           </p>
-          <p className="text-xs text-[#8896a9] mt-1">
-            Last updated: {LEGAL.lastUpdated} · Effective date: <Fact value={LEGAL.effectiveDate} what="effective date" />
-          </p>
+          <p className="text-xs text-[#8896a9] mt-1">Last updated: {LEGAL.lastUpdated}</p>
           <div className="mt-6">{children}</div>
         </main>
 

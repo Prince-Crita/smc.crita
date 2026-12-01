@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL } from "@/lib/legal/company";
-import { LegalShell, Fact, H2, P, UL, PhoneLink, WebsiteLink } from "@/components/legal/LegalShell";
+import { LegalShell, H2, P, UL, EmailLink, PhoneLink, WebsiteLink } from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions — SMC Task Management",
@@ -15,7 +15,7 @@ export default function TermsPage() {
       <P>
         These terms govern the use of {LEGAL.appName} (the &quot;app&quot;), provided by {LEGAL.serviceName} (
         {LEGAL.brandName}, &quot;SMC&quot;) for its executives and administrators. Registered name:{" "}
-        <Fact value={LEGAL.registeredName} what="registered legal name" />. By signing in you agree to these terms. They
+        {LEGAL.registeredName}. By signing in you agree to these terms. They
         add to, and do not replace, your employment or engagement terms with SMC and SMC&apos;s policies.
       </P>
 
@@ -131,14 +131,12 @@ export default function TermsPage() {
       </P>
 
       <H2>13. Governing law</H2>
-      <P>
-        <Fact value={LEGAL.jurisdiction} what="governing law and courts with jurisdiction" />
-      </P>
+      <P>These terms are governed by the laws of India.</P>
 
       <H2>14. Contact</H2>
       <UL>
-        <li>Support: <Fact value={LEGAL.supportEmail} what="support contact email" /></li>
-        <li>Postal address: <Fact value={LEGAL.registeredAddress} what="registered office address" /></li>
+        <li>Email: <EmailLink /></li>
+        <li>Postal address: {LEGAL.registeredAddress}</li>
         <li>Phone: <PhoneLink /></li>
         <li>Website: <WebsiteLink /></li>
       </UL>

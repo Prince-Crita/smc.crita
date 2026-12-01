@@ -2,8 +2,8 @@
 
 Branch `feature/google-play-compliance`, prepared 1 December 2026. This is not a guarantee of Play approval.
 
-**Status: READY AFTER MANUAL ACTIONS.** The code is prepared and tested. The company still has to supply its legal
-details, deploy this branch to the company server, sign the App Bundle and complete Play Console (section 9).
+**Status: READY AFTER MANUAL ACTIONS.** The code is prepared and tested, and the legal pages are complete. Still to do:
+approve the pages, deploy this branch to the company server, sign the App Bundle and complete Play Console (section 9).
 
 ## 1. What the app is
 
@@ -52,8 +52,7 @@ details, deploy this branch to the company server, sign the App Bundle and compl
 - **Where they are linked:**
   - the sign-in screen footer;
   - one line of links at the end of every screen after sign-in (the in-app route to deletion).
-- **Company details:** all kept in `src/lib/legal/company.ts`. A value not yet provided is shown on the pages as a
-  marked "[To be provided by SMC Audit Services: …]" notice and never invented.
+- **Company details:** all kept in `src/lib/legal/company.ts`, and **complete** — no placeholders remain.
   - **Verified from the app itself:** "SMC Audit Services" (in-app name) and "Shaabi Management Consultancy" (logo).
   - **Provided by the company (1 Dec 2026):**
     - registered name: Shaabi Management Consultancy;
@@ -61,7 +60,15 @@ details, deploy this branch to the company server, sign the App Bundle and compl
       code 33 and the PIN);
     - GSTIN: 33DEMPS1845Q1ZP;
     - phone: +91 63834 96153;
-    - website: www.shaabi.net.
+    - website: www.shaabi.net;
+    - email: md@shaabi.net (support, privacy, grievances and deletion requests);
+    - server location: India.
+  - **Deliberately left out at the company's request, with factual wording instead:**
+    - effective date: the pages show "Last updated: 1 December 2026";
+    - named Grievance Officer: complaints go to md@shaabi.net;
+    - fixed retention period: records are kept while SMC needs them;
+    - deletion time limit;
+    - courts: the Terms state only that the laws of India apply.
 
 ## 3. Data collected and why
 
@@ -195,18 +202,9 @@ Collected = sent off the device. S3 and the email provider are service providers
 
 **Company / legal approval**
 
-1. Fill in the remaining `null` values in `src/lib/legal/company.ts`. Name, address, GSTIN, phone and website are done.
-   - **privacy email and support email** — Play requires a contact email on the store listing;
-   - Grievance Officer name and designation;
-   - governing law and courts;
-   - retention after an employee leaves;
-   - deletion time limit;
-   - **company server location**;
-   - effective date;
-   - Play developer name.
-
-   Have the legal team approve all three pages. The GSTIN's PAN segment indicates a proprietorship; legal may want the
-   proprietor named as the responsible person.
+1. Read the three pages and approve them. Optional legal review:
+   - Indian IT Rules expect a named Grievance Officer; the pages give md@shaabi.net instead;
+   - the GSTIN's PAN segment indicates a proprietorship, so legal may want the proprietor named.
 2. Approve the account-deletion approach (section 6), or choose private distribution.
 3. Confirm whether visit-summary email (Resend) is enabled on the company server.
 
@@ -228,8 +226,8 @@ Collected = sent off the device. S3 and the email provider are service providers
    - 512×512 icon;
    - 1024×500 feature graphic;
    - phone screenshots taken from **demo data only**;
-   - support email;
-   - Privacy Policy URL.
+   - contact email md@shaabi.net, website www.shaabi.net, phone +91 63834 96153;
+   - Privacy Policy URL (section 2).
 10. **App access:** create dedicated reviewer accounts (one executive, one admin) holding demo client and visit data
     only, never real employees' credentials. Explain that starting a visit needs at least one JPG/PNG/WebP photo chosen
     from the gallery.
