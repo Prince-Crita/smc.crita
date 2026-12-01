@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LEGAL, PROCESSORS } from "@/lib/legal/company";
+import { LEGAL, PROCESSORS, PRODUCTION_HOST } from "@/lib/legal/company";
 import { LegalShell, Fact, H2, H3, P, UL } from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
@@ -24,8 +24,8 @@ export default function PrivacyPolicyPage() {
         <Fact value={LEGAL.registeredAddress} what="registered office address" />.
       </P>
       <P>
-        This policy applies to the {LEGAL.appName}{" "}Android app and to the same application opened in a web browser. The
-        app is used only by SMC&apos;s executives and administrators. Accounts are created by SMC&apos;s administrators;
+        This policy applies to the {LEGAL.appName}{" "}Android app and to the same application opened in a web browser
+        at{" "}{PRODUCTION_HOST}. The app is used only by SMC&apos;s executives and administrators. Accounts are created by SMC&apos;s administrators;
         nobody can register an account themselves.
       </P>
 
@@ -128,12 +128,8 @@ export default function PrivacyPolicyPage() {
       <H3>2.8 Technical information</H3>
       <UL>
         <li>
-          Our hosting providers record technical information about requests to the service (such as IP address,
-          browser type and the page requested) in server logs used for security and troubleshooting.
-        </li>
-        <li>
-          On the version of the app hosted with Vercel (the version the Android app opens), Vercel Speed Insights
-          measures how quickly pages load. It does not use cookies or advertising identifiers.
+          The company server records technical information about requests to the service (such as IP address, browser
+          type and the page requested) in its server logs, used for security and troubleshooting.
         </li>
         <li>The app contains no advertising, no advertising identifiers and no third-party tracking or analytics SDKs.</li>
       </UL>
@@ -183,8 +179,7 @@ export default function PrivacyPolicyPage() {
           executive&apos;s name, the dates, task completion status, the rating and the closing notes.
         </li>
         <li>
-          <strong>Service providers</strong> who host and run the service for us and process data only on our
-          instructions:
+          <strong>Service providers</strong>{" "}that process data for us only on our instructions:
           <ul className="list-[circle] pl-5 mt-1.5 space-y-1">
             {PROCESSORS.map((p) => (
               <li key={p.name}>
@@ -205,12 +200,10 @@ export default function PrivacyPolicyPage() {
 
       <H2>6. Where the information is stored</H2>
       <P>
-        Application data is stored in a PostgreSQL database and visit photographs in a private Amazon S3 storage bucket.
-        As listed above, the application servers and database used by the Android app are in Singapore and the
-        photographs are stored in India. Visit summary emails are delivered through Resend, which may process them
-        outside India. The same application is also available at a company-hosted address (server.crita.in); data for
-        that address is stored on the server operated for SMC at{" "}
-        <Fact value={null} what="location of the company-hosted server" />.
+        The application and its PostgreSQL database run on SMC&apos;s company server at {PRODUCTION_HOST}, located
+        in <Fact value={LEGAL.serverLocation} what="country or region where the company server is located" />. Visit
+        photographs are stored in a private Amazon S3 storage bucket in India (Hyderabad region). Visit summary emails
+        are delivered through Resend, which may process them outside India.
       </P>
 
       <H2>7. How long we keep it</H2>

@@ -3,34 +3,52 @@
 Branch `feature/google-play-compliance`, prepared 1 December 2026. This is not a guarantee of Play approval.
 
 **Status: READY AFTER MANUAL ACTIONS.** The code is prepared and tested. The company still has to supply its legal
-details, deploy this branch, sign the App Bundle and complete Play Console (section 9).
+details, deploy this branch to the company server, sign the App Bundle and complete Play Console (section 9).
 
 ## 1. What the app is
 
+- **Production:** the company server, `https://server.crita.in/client-trial/smc-task-management`. It runs nginx in
+  front of the Next.js standalone app, with its PostgreSQL database configured on the server.
 - **Android app:** a Capacitor 8 shell (`android/`, package `in.crita.smc`, label "SMC").
-  - It opens the hosted web app at `https://smc-crita.vercel.app` (`capacitor.config.ts` → `server.url`).
+  - It opens **`https://server.crita.in/client-trial/smc-task-management/login`**, the same address the installed app
+    already uses (`capacitor.config.ts` → `server.url`).
   - There is no native feature code and there are no Capacitor plugins.
-- **Web app:** Next.js on Vercel (functions in `sin1`, Singapore) with a Neon PostgreSQL database (`ap-southeast-1`,
-  Singapore).
-- **Other services:**
-  - photos: AWS S3, `ap-south-2` (Hyderabad);
-  - visit-summary email: Resend;
-  - page-load metrics on the Vercel host only: Vercel Speed Insights.
-- **Second deployment:** the same app also runs at `https://server.crita.in/client-trial/smc-task-management`.
+- **Outside services:**
+  - photos: AWS S3 `ap-south-2` (Hyderabad), private bucket;
+  - visit-summary email: Resend, if `RESEND_API_KEY` is set on the server.
+  - The production deployment has **no analytics**: Vercel Speed Insights is only rendered when there is no base path.
 - **Accounts:** created only by administrators (executives by admins, admins by the super admin). There is no
   self-registration. Sign-in is email or mobile number plus password.
+- **Start URL is `/login`, not the bare address.** `…/smc-task-management` (no trailing slash) is stuck in a redirect
+  loop: nginx sends a 301 to `…/smc-task-management/`, and the app sends a 308 back. The app itself handles the bare
+  address correctly (it redirects to `/login` or the dashboard).
+  - Optional server fix, if the bare address should also work in browsers — add this beside the existing `location`
+    block, then `sudo nginx -t && sudo systemctl reload nginx`:
+    ```nginx
+    location = /client-trial/smc-task-management {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    ```
+- **Old Vercel deployment:** `smc-crita.vercel.app` (Neon database in Singapore) is still live. Until this branch, the
+  repository's Capacitor config pointed there. It is **not** covered by this Privacy Policy; retire it, or keep it out
+  of production use.
 
 ## 2. Legal pages (public, no sign-in, server-rendered HTML)
 
-| Page | Path | URL on the host the Android app opens |
-|---|---|---|
-| Privacy Policy | `/privacy-policy` | https://smc-crita.vercel.app/privacy-policy |
-| Terms & Conditions | `/terms` | https://smc-crita.vercel.app/terms |
-| Account Deletion (Play's deletion URL) | `/account-deletion` | https://smc-crita.vercel.app/account-deletion |
+| Page | URL for Play Console |
+|---|---|
+| Privacy Policy | https://server.crita.in/client-trial/smc-task-management/privacy-policy |
+| Terms & Conditions | https://server.crita.in/client-trial/smc-task-management/terms |
+| Account Deletion (Play's deletion URL) | https://server.crita.in/client-trial/smc-task-management/account-deletion |
 
-- **Company-server equivalents:** `https://server.crita.in/client-trial/smc-task-management/` + the same paths. The base
-  path is handled automatically.
-- **Live only after this branch is deployed.** Today both hosts answer these paths with a redirect to `/login`.
+- **Live only after this branch is deployed** to the company server. Today these paths redirect to `/login`.
+- **Tested** on a local company-server build (same base path): HTTP 200 without sign-in, readable with JavaScript off,
+  phone and desktop widths, links carry the base path.
 - **Where they are linked:**
   - the sign-in screen footer;
   - one line of links at the end of every screen after sign-in (the in-app route to deletion).
@@ -42,23 +60,25 @@ details, deploy this branch, sign the App Bundle and complete Play Console (sect
 
 | Data | Source | Purpose | Stored | Shared |
 |---|---|---|---|---|
-| Name, work email, mobile (optional), role, account status | Admin creates the account | Sign-in, assignment, records | Database | Name appears in visit-summary emails to the client |
-| Password (bcrypt hash only) | User / admin reset | Authentication | Database | No |
+| Name, work email, mobile (optional), role, account status | Admin creates the account | Sign-in, assignment, records | Server database | Name appears in visit-summary emails to the client |
+| Password (bcrypt hash only) | User / admin reset | Authentication | Server database | No |
 | Session cookies (`smc_token` 8 h / 30 days; `smc_remember`), httpOnly | Sign-in | Keep the user signed in | Device (WebView) | No |
 | Remembered account: id, name, role, sign-in identifier (no token or password) | "Remember Account", opt-in | Continue cards | Device localStorage | No |
-| Sign-in/out log with IP address | Server | Security, audit | Database | No |
-| Visits, tasks, subtasks, reasons, notes, ratings, carry-forward, activity log | User actions | Field audit work, client reporting | Database | Closing notes and task status go to the client by email |
-| Attendance: punch in/out, working minutes, On Time/Late, notes | Executive | Attendance | Database | No |
-| Leave: date, full/half day, reason, status, admin comment | Executive / admin | Leave management | Database | No |
+| Sign-in/out log with IP address | Server | Security, audit | Server database | No |
+| Visits, tasks, subtasks, reasons, notes, ratings, carry-forward, activity log | User actions | Field audit work, client reporting | Server database | Closing notes and task status go to the client by email |
+| Attendance: punch in/out, working minutes, On Time/Late, notes | Executive | Attendance | Server database | No |
+| Leave: date, full/half day, reason, status, admin comment | Executive / admin | Leave management | Server database | No |
 | Visit photos (original file and metadata), name, size, uploader | Executive picks from the gallery | Evidence of the visit | S3 (private) | No |
-| GPS latitude/longitude | Read server-side from the photo's EXIF, only if present | Verify the visit location | Database | Sent to Google Maps only when an admin opens the map link |
-| Client company contacts | Admins | Client management, report emails | Database | Used as email recipients |
-| Request logs; page-load metrics (Vercel host only, no cookies) | Hosting | Security, performance | Vercel | No |
+| GPS latitude/longitude | Read server-side from the photo's EXIF, only if present | Verify the visit location | Server database | Sent to Google Maps only when an admin opens the map link |
+| Client company contacts | Admins | Client management, report emails | Server database | Used as email recipients |
+| Request logs (IP, browser, path) | nginx / server | Security, troubleshooting | Company server | No |
 
 - **Location:** the app never reads device location. Android hides EXIF location from apps that lack
   `ACCESS_MEDIA_LOCATION`, so photos picked in the Android app may arrive without GPS. The server then stores none, and
   the location stamped on the image is still visible. No location permission was added.
 - **What the app does not have:** advertising, advertising IDs, analytics or crash SDKs, or push notifications.
+- **Photo uploads:** the S3 CORS rule allows `https://server.crita.in`. Verified with a read-only preflight check
+  (HTTP 200, PUT allowed); this was the cause of the earlier "Photo upload failed" reports.
 
 ## 4. Android permissions (merged manifest of the release build)
 
@@ -78,8 +98,7 @@ details, deploy this branch, sign the App Bundle and complete Play Console (sect
 
 ## 5. Data Safety form — recommended answers
 
-Collected = sent off the device. Hosting, database, S3 and email providers are service providers, so using them is not
-"sharing".
+Collected = sent off the device. S3 and the email provider are service providers, so using them is not "sharing".
 
 | Play category / type | Collected | Shared | Required? | Purposes |
 |---|---|---|---|---|
@@ -92,13 +111,12 @@ Collected = sent off the device. Hosting, database, S3 and email providers are s
 | Photos and videos → Photos | Yes | No | Required | App functionality |
 | App activity → App interactions (activity and sign-in log) | Yes | No | Required | App functionality, Fraud prevention / security |
 | App activity → Other user-generated content (notes, reasons) | Yes | **Yes**, closing notes in visit emails | Required | App functionality |
-| App info and performance → Other app performance data (Speed Insights) | Yes | No | Required | Analytics |
-| Device or other IDs, Financial, Health, Messages, Contacts, Calendar, Audio, Files, Web browsing | No | — | — | — |
+| App info and performance, Device or other IDs, Financial, Health, Messages, Contacts, Calendar, Audio, Files, Web browsing | No | — | — | — |
 
 - **Encrypted in transit:** Yes.
-- **Users can request deletion:** Yes. Deletion URL: `/account-deletion` (section 6).
+- **Users can request deletion:** Yes. Deletion URL: the Account Deletion page in section 2.
 - **Company must confirm first:**
-  - whether `RESEND_API_KEY` is set on the production host. If it isn't, no email is sent and the two "Shared" answers
+  - whether `RESEND_API_KEY` is set on the company server. If it isn't, no email is sent and the two "Shared" answers
     become "No";
   - legal review of whether sign-in IP logging should be declared. Google lists no IP data type; it is disclosed in the
     Privacy Policy.
@@ -128,7 +146,7 @@ Collected = sent off the device. Hosting, database, S3 and email providers are s
   - Until this exists, a reviewer could consider "deactivate and keep the name" insufficient. The deletion page states
     plainly what happens today.
 
-## 7. Compliance guard (mjmirza/app-store-compliance v2.5.5, run once, read-only)
+## 7. Compliance guard (mjmirza/app-store-compliance v2.5.5, run read-only)
 
 | Finding | Before | After | Resolution |
 |---|---|---|---|
@@ -148,15 +166,23 @@ Collected = sent off the device. Hosting, database, S3 and email providers are s
 
 ## 8. Release build
 
+- **How to build:** run `npx cap copy android`, which regenerates the git-ignored
+  `android/app/src/main/assets/capacitor.config.json` from `capacitor.config.ts`. Then, in `android/`, run
+  `gradlew bundleRelease`.
 - **Builds produced:** `android/app/build/outputs/bundle/release/app-release.aab` (1.7 MB) and an unsigned APK, built
   with JDK 21 and AGP 8.13.
   - versionCode 1, versionName 1.0, targetSdk 36, minSdk 24.
-  - The bundle contains the production config (`https://smc-crita.vercel.app`, cleartext off).
+  - Start URL inside the bundle: `https://server.crita.in/client-trial/smc-task-management/login`, cleartext off.
 - **Signing:** the bundle is **unsigned**; there is no signing config and no keystore in the repo, by design. The company
   must create an upload key, keep it secret, sign the bundle and enrol in Play App Signing.
-- **Emulator test (Android 16, API 36):** the R8 release opens the live sign-in page with no crash.
-  - A temporary local-test build (later reverted) also passed: sign-in, legal pages, in-app Account Deletion, and the
-    Photo Picker opening.
+  - Executives already have a sideloaded APK with the same package name. If it was signed with a different key than the
+    Play release, Android cannot update it: they must uninstall it once before installing from Play. Server data is
+    unaffected; only the on-device remembered accounts are lost. If it used the same key, the Play versionCode must be
+    higher than the installed one.
+- **Emulator tests (Android 16, API 36):**
+  - The R8 release opens the live company-server sign-in page with no crash.
+  - A temporary build pointed at a local company-server build (same `…/smc-task-management/login` path; reverted
+    afterwards) passed: sign-in, the legal pages, in-app Account Deletion, and the Photo Picker opening.
 
 ## 9. Manual actions before submission
 
@@ -169,26 +195,27 @@ Collected = sent off the device. Hosting, database, S3 and email providers are s
    - governing law and courts;
    - retention after an employee leaves;
    - deletion time limit;
+   - **company server location**;
    - effective date;
    - Play developer name.
 
    Have the legal team approve all three pages.
-2. Decide the production host the Android app should open: the Vercel host as today, or the company server. Then update
-   `PROCESSORS` and the hosting text in the Privacy Policy if needed, and state the company server's location.
-3. Approve the account-deletion approach (section 6), or choose private distribution.
-4. Confirm whether visit-summary email (Resend) is enabled in production.
+2. Approve the account-deletion approach (section 6), or choose private distribution.
+3. Confirm whether visit-summary email (Resend) is enabled on the company server.
 
 **Deployment**
 
-5. Merge and deploy this branch to the host(s). Check that `/privacy-policy`, `/terms` and `/account-deletion` open over
-   HTTPS without signing in.
+4. Merge and deploy this branch to the company server: no database change, a normal app deploy. Check that the three
+   URLs in section 2 open over HTTPS without signing in.
+5. Optional: apply the nginx fix in section 1 so the bare address also works in browsers.
+6. Decide what happens to the old Vercel deployment (section 1).
 
 **Play Console**
 
-6. Use an organisation developer account if possible (otherwise run closed testing: 12 testers for 14 days). Complete
+7. Use an organisation developer account if possible (otherwise run closed testing: 12 testers for 14 days). Complete
    developer identity verification.
-7. Create the upload key, sign `app-release.aab`, and upload it to an internal or closed track first.
-8. **Store listing:**
+8. Create the upload key, sign `app-release.aab`, and upload it to an internal or closed track first.
+9. **Store listing:**
    - name;
    - short and full description;
    - 512×512 icon;
@@ -196,10 +223,10 @@ Collected = sent off the device. Hosting, database, S3 and email providers are s
    - phone screenshots taken from **demo data only**;
    - support email;
    - Privacy Policy URL.
-9. **App access:** create dedicated reviewer accounts (one executive, one admin) holding demo client and visit data only,
-   never real employees' credentials. Explain that starting a visit needs at least one JPG/PNG/WebP photo chosen from
-   the gallery.
-10. **App content:**
+10. **App access:** create dedicated reviewer accounts (one executive, one admin) holding demo client and visit data
+    only, never real employees' credentials. Explain that starting a visit needs at least one JPG/PNG/WebP photo chosen
+    from the gallery.
+11. **App content:**
     - Data Safety (section 5), with the deletion URL;
     - Ads: No;
     - Target audience: 18+;
@@ -214,6 +241,7 @@ Collected = sent off the device. Hosting, database, S3 and email providers are s
 - `src/proxy.ts` — the three paths are public
 - `src/components/auth/LoginForm.tsx` — links under the existing footer
 - `src/app/(dashboard)/layout.tsx` — links at the end of the page content
+- `capacitor.config.ts` — start URL is the company server's `/login` (the Android copy is generated by `npx cap copy android`)
 - `android/app/src/main/AndroidManifest.xml`, `android/app/src/main/res/xml/data_extraction_rules.xml` (new) — no backups
 - `android/app/build.gradle` — R8 in release
 - `GOOGLE_PLAY_COMPLIANCE.md`

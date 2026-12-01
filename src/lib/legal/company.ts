@@ -35,6 +35,8 @@ export const LEGAL = {
   playDeveloperName: null as string | null,
   /** How quickly a verified deletion request is completed, e.g. "within 30 days". */
   deletionTimeframe: null as string | null,
+  /** Country/region where the company server (application + database) is located. */
+  serverLocation: null as string | null,
   /** Date the published version takes effect. */
   effectiveDate: null as string | null,
 
@@ -49,20 +51,16 @@ export const LEGAL_PAGES = [
   { href: "/account-deletion", label: "Account Deletion" },
 ] as const;
 
+/** The production address of the application (the Android app opens its /login). */
+export const PRODUCTION_HOST = "server.crita.in/client-trial/smc-task-management";
+
 /**
- * Where the service runs today (read from the deployment configuration:
- * capacitor.config.ts, vercel.json, the S3 settings and lib/email/mailer.ts).
- * Update this list if the hosting changes.
+ * Outside services the production deployment uses (read from the deployment
+ * configuration: the company-server env template, the S3 settings and
+ * lib/email/mailer.ts). The application and its database run on the company
+ * server itself. Update this list if the hosting changes.
  */
 export const PROCESSORS = [
-  {
-    name: "Vercel",
-    role: "hosts the application used by the Android app (smc-crita.vercel.app); application servers in the Singapore region",
-  },
-  {
-    name: "Neon",
-    role: "managed PostgreSQL database for that application, in the Singapore region",
-  },
   {
     name: "Amazon Web Services (S3)",
     role: "stores visit photographs, in the Asia Pacific (Hyderabad, India) region",
