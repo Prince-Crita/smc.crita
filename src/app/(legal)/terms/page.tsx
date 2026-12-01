@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL } from "@/lib/legal/company";
-import { LegalShell, Fact, H2, P, UL } from "@/components/legal/LegalShell";
+import { LegalShell, Fact, H2, P, UL, PhoneLink, WebsiteLink } from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions — SMC Task Management",
@@ -139,6 +139,8 @@ export default function TermsPage() {
       <UL>
         <li>Support: <Fact value={LEGAL.supportEmail} what="support contact email" /></li>
         <li>Postal address: <Fact value={LEGAL.registeredAddress} what="registered office address" /></li>
+        <li>Phone: <PhoneLink /></li>
+        <li>Website: <WebsiteLink /></li>
       </UL>
     </LegalShell>
   );

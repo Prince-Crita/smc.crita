@@ -52,9 +52,16 @@ details, deploy this branch to the company server, sign the App Bundle and compl
 - **Where they are linked:**
   - the sign-in screen footer;
   - one line of links at the end of every screen after sign-in (the in-app route to deletion).
-- **Company details:** every value the repository cannot verify lives in `src/lib/legal/company.ts`. It is shown on the
-  pages as a marked "[To be provided by SMC Audit Services: …]" notice and never invented.
+- **Company details:** all kept in `src/lib/legal/company.ts`. A value not yet provided is shown on the pages as a
+  marked "[To be provided by SMC Audit Services: …]" notice and never invented.
   - **Verified from the app itself:** "SMC Audit Services" (in-app name) and "Shaabi Management Consultancy" (logo).
+  - **Provided by the company (1 Dec 2026):**
+    - registered name: Shaabi Management Consultancy;
+    - address: 46, VIP Garden, Kangayam Road, Nallur, Tirupur – 641606 ("Tamil Nadu, India" added from GSTIN state
+      code 33 and the PIN);
+    - GSTIN: 33DEMPS1845Q1ZP;
+    - phone: +91 63834 96153;
+    - website: www.shaabi.net.
 
 ## 3. Data collected and why
 
@@ -188,10 +195,9 @@ Collected = sent off the device. S3 and the email provider are service providers
 
 **Company / legal approval**
 
-1. Fill in every `null` in `src/lib/legal/company.ts`:
-   - registered legal name and address;
-   - privacy and support emails;
-   - Grievance Officer;
+1. Fill in the remaining `null` values in `src/lib/legal/company.ts`. Name, address, GSTIN, phone and website are done.
+   - **privacy email and support email** — Play requires a contact email on the store listing;
+   - Grievance Officer name and designation;
    - governing law and courts;
    - retention after an employee leaves;
    - deletion time limit;
@@ -199,7 +205,8 @@ Collected = sent off the device. S3 and the email provider are service providers
    - effective date;
    - Play developer name.
 
-   Have the legal team approve all three pages.
+   Have the legal team approve all three pages. The GSTIN's PAN segment indicates a proprietorship; legal may want the
+   proprietor named as the responsible person.
 2. Approve the account-deletion approach (section 6), or choose private distribution.
 3. Confirm whether visit-summary email (Resend) is enabled on the company server.
 

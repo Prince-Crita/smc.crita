@@ -6,6 +6,9 @@
  *   brandName    — the logo (public/logo.png) and the logo alt text
  *   serviceName  — the name the app shows in its header and login footer
  *
+ * PROVIDED BY THE COMPANY (1 December 2026): registeredName, registeredAddress,
+ * gstin, contactPhone, website.
+ *
  * `null` = REQUIRED BUSINESS INPUT that is not recorded anywhere in this
  * repository. The pages render a clearly marked "to be provided" notice for
  * each null value instead of inventing one. Every null must be filled in and
@@ -17,10 +20,16 @@ export const LEGAL = {
   brandName: "Shaabi Management Consultancy",
   serviceName: "SMC Audit Services",
 
-  /** Registered legal name and entity type, e.g. "… Private Limited". */
-  registeredName: null as string | null,
+  /** Registered legal name. */
+  registeredName: "Shaabi Management Consultancy" as string | null,
   /** Registered office address. */
-  registeredAddress: null as string | null,
+  registeredAddress: "46, VIP Garden, Kangayam Road, Nallur, Tirupur – 641606, Tamil Nadu, India" as string | null,
+  /** GST registration number. */
+  gstin: "33DEMPS1845Q1ZP",
+  /** Business phone number (shown as +91 63834 96153). */
+  contactPhone: "+91 63834 96153",
+  /** Company website. */
+  website: "https://www.shaabi.net",
   /** Mailbox that handles privacy, data-access and deletion requests. */
   privacyEmail: null as string | null,
   /** Support contact shown on the Play listing. */

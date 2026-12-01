@@ -22,6 +22,22 @@ export function Fact({ value, what }: { value: string | null; what: string }) {
   return value ? <>{value}</> : <Pending what={what} />;
 }
 
+export function PhoneLink() {
+  return (
+    <a href={`tel:${LEGAL.contactPhone.replace(/\s/g, "")}`} className="text-[#25488e] font-semibold hover:underline">
+      {LEGAL.contactPhone}
+    </a>
+  );
+}
+
+export function WebsiteLink() {
+  return (
+    <a href={LEGAL.website} className="text-[#25488e] font-semibold hover:underline">
+      {LEGAL.website.replace(/^https:\/\//, "")}
+    </a>
+  );
+}
+
 export function H2({ id, children }: { id?: string; children: React.ReactNode }) {
   return <h2 id={id} className="text-lg font-bold text-[#0f1829] mt-8 mb-3 scroll-mt-6">{children}</h2>;
 }

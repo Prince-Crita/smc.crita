@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL, PROCESSORS, PRODUCTION_HOST } from "@/lib/legal/company";
-import { LegalShell, Fact, H2, H3, P, UL } from "@/components/legal/LegalShell";
+import { LegalShell, Fact, H2, H3, P, UL, PhoneLink, WebsiteLink } from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — SMC Task Management",
@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
         {LEGAL.appName} is the internal field-visit, task, attendance and leave application of {LEGAL.serviceName} (
         {LEGAL.brandName}, &quot;SMC&quot;, &quot;we&quot;, &quot;us&quot;). Registered name:{" "}
         <Fact value={LEGAL.registeredName} what="registered legal name" />. Registered address:{" "}
-        <Fact value={LEGAL.registeredAddress} what="registered office address" />.
+        <Fact value={LEGAL.registeredAddress} what="registered office address" />. GSTIN:{" "}{LEGAL.gstin}.
       </P>
       <P>
         This policy applies to the {LEGAL.appName}{" "}Android app and to the same application opened in a web browser
@@ -269,6 +269,8 @@ export default function PrivacyPolicyPage() {
         <li>Privacy contact: <Fact value={LEGAL.privacyEmail} what="privacy contact email" /></li>
         <li>Grievance Officer: <Fact value={LEGAL.grievanceOfficer} what="Grievance Officer name and designation" /></li>
         <li>Postal address: <Fact value={LEGAL.registeredAddress} what="registered office address" /></li>
+        <li>Phone: <PhoneLink /></li>
+        <li>Website: <WebsiteLink /></li>
       </UL>
     </LegalShell>
   );

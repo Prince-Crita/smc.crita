@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL } from "@/lib/legal/company";
-import { LegalShell, Fact, H2, P, UL } from "@/components/legal/LegalShell";
+import { LegalShell, Fact, H2, P, UL, PhoneLink } from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
   title: "Account Deletion — SMC Task Management",
@@ -35,6 +35,9 @@ export default function AccountDeletionPage() {
           <strong>By email:</strong> write to <Fact value={LEGAL.privacyEmail} what="privacy contact email" />{" "}from the
           email address registered with your account, with the subject &quot;Account deletion request&quot;. Include your
           name and the email address or mobile number you sign in with. Never send your password.
+        </li>
+        <li>
+          <strong>By phone:</strong> call {LEGAL.brandName} on <PhoneLink />.
         </li>
         <li>
           <strong>Through SMC:</strong> you can also ask your SMC administrator, who will record the request.
