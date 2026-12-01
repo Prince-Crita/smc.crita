@@ -289,6 +289,7 @@ function DailyAttendanceView() {
                   weekday: "long",
                   day: "numeric",
                   month: "long",
+                  timeZone: "UTC",
                 })
               : "Last 7 days"}
           </p>

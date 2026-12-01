@@ -199,7 +199,7 @@ export function SystemHealthClient() {
           )}
 
           <p className="text-[11px] text-[#8896a9] text-center">
-            Checked {new Date(data.generatedAt).toLocaleString("en-IN")}
+            Checked {new Date(data.generatedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}
           </p>
         </>
       )}

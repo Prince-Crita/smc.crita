@@ -173,8 +173,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         visitNumber: visit.visitNumber,
         clientName: visit.client.name,
         executiveName: visit.executive.name,
-        scheduledDate: new Date(visit.scheduledDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
-        closedAt: new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+        scheduledDate: new Date(visit.scheduledDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }),
+        closedAt: new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }),
         progress: summary.completionPercentage,
         totalTasks: visit.tasks.length,
         completedTasks: visit.tasks.filter((t) =>

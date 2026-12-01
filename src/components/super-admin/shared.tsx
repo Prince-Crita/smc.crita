@@ -122,11 +122,11 @@ export function AccessDenied({ title }: { title: string }) {
 
 export const fmtDateTime = (d: string | Date | null | undefined) =>
   d ? new Date(d).toLocaleString("en-IN", {
-    day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
+    day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata",
   }) : "—";
 
 export const fmtDate = (d: string | Date | null | undefined) =>
-  d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—";
+  d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : "—";
 
 /** Human label for an ACTION_LIKE_THIS constant. */
 export const humanAction = (a: string) =>
