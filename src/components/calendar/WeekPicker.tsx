@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils/utils";
@@ -66,6 +66,14 @@ export function WeekPicker({
   onSelect: (anchorISO: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  // The initial week comes from the clock, and the server's date can differ
+  // from the browser's (UTC server vs IST user around midnight), so the label
+  // is rendered only in the browser to avoid a hydration mismatch.
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const shownMonday = useMemo(() => mondayUTC(weekISO), [weekISO]);
   const [viewYear, setViewYear] = useState(shownMonday.getUTCFullYear());
   const [viewMonth, setViewMonth] = useState(shownMonday.getUTCMonth());
@@ -121,7 +129,7 @@ export function WeekPicker({
           className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-sm font-medium text-[#0f1829] hover:bg-[#f1f4f9] transition-colors"
         >
           <CalendarDays className="w-3.5 h-3.5 text-[#25488e]" />
-          {weekRangeLabel(weekISO)}
+          <span className="tabular-nums">{isClient ? weekRangeLabel(weekISO) : " "}</span>
           <ChevronDown className="w-3.5 h-3.5 text-[#8896a9]" />
         </button>
       </Popover.Trigger>
