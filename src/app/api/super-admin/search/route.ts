@@ -119,7 +119,7 @@ export async function GET(request: NextRequest) {
           : Promise.resolve([]),
       ]);
 
-    const day = (d: Date) => new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    const day = (d: Date) => new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
     const hits: SearchHit[] = [
       ...users.map((u) => ({
         entity: "users", id: u.id, kind: u.role === "EXECUTIVE" ? "Executive" : u.role === "ADMIN" ? "Admin" : "Super Admin",
@@ -148,12 +148,12 @@ export async function GET(request: NextRequest) {
       ...attendanceOnDay.map((a) => ({
         entity: "attendance", id: a.id, kind: "Attendance",
         title: a.executive.name,
-        subtitle: `${day(a.date)} · in ${new Date(a.punchIn).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}${a.punchOut ? "" : " · still punched in"}`,
+        subtitle: `${day(a.date)} · in ${new Date(a.punchIn).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })}${a.punchOut ? "" : " · still punched in"}`,
       })),
       ...activity.map((a) => ({
         entity: "activity", id: a.id, kind: "Activity",
         title: a.action.replace(/_/g, " "),
-        subtitle: `${a.user.name} · ${new Date(a.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}${a.visit ? ` · ${a.visit.visitNumber}` : ""}`,
+        subtitle: `${a.user.name} · ${new Date(a.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })}${a.visit ? ` · ${a.visit.visitNumber}` : ""}`,
       })),
     ];
 

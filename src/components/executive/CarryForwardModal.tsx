@@ -41,7 +41,7 @@ export interface CarryForwardItem {
 }
 
 const fmt = (d: string | null) =>
-  d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—";
+  d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : "—";
 
 export function CarryForwardModal({ onClose }: { onClose: () => void }) {
   const [busyClient, setBusyClient] = useState<string | null>(null);
